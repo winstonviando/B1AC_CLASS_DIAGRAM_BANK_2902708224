@@ -1,0 +1,42 @@
+class SmartLight:
+    def __init__(self, status=False, brightness=50):
+        self.status = status  # Light on or off
+        self.brightness = brightness  # Brightness level (0–100)
+        self.validate_brightness()
+
+    def turn_on(self):
+        self.status = True
+        print("SmartLight is now ON")
+
+    def turn_off(self):
+        self.status = False
+        print("SmartLight is now OFF")
+
+    def set_brightness(self, value):
+        if 0 <= value <= 100:
+            self.brightness = value
+            print(f"Brightness set to {self.brightness}%")
+        else:
+            print("error")
+
+    def auto_adjust(self, ambient_light):
+        """Simple AI-like behavior: auto adjust brightness based on environment"""
+        if ambient_light < 30:
+            self.set_brightness(80)
+        elif ambient_light < 70:
+            self.set_brightness(50)
+        else:
+            self.set_brightness(20)
+        print(f"AI adjusted brightness to {self.brightness}% based on ambient light {ambient_light}")
+
+    def validate_brightness(self):
+        if not (0 <= self.brightness <= 100):
+            print("Invalid brightness! Resetting to 50%.")
+            self.brightness = 50
+
+# Usage
+light = SmartLight()
+light.turn_on()
+light.auto_adjust(ambient_light=40)
+light.set_brightness(120)
+light.turn_off()

@@ -1,0 +1,70 @@
+class Account:
+    def __init__(self, init_balance: float):
+        self.balance = init_balance 
+
+    def getBalance(self):
+        return self.balance
+
+    def deposit(self, amount: float):
+        if amount > 0:
+            self.balance += amount
+            return True
+        return False
+
+    def withdraw(self, amount: float):
+        if 0 < amount <= self.balance:
+            self.balance -= amount
+            return True
+        return False
+class Customer:
+    def __init__(self, first_name: str, last_name: str):
+        self.firstname = first_name
+        self.lastname = last_name
+        self.account = None 
+
+    def getfirstname(self):
+        return self.firstName
+
+    def getlastname(self):
+        return self.lastName
+
+    def getAccount(self):
+        return self.account
+
+    def setAccount(self, acct: Account):
+        self.account = acct
+class Bank:
+    def __init__(self, name: str):
+        self.bankName = name
+        self.customers = [] 
+        self.numberOfCustomers = 0
+
+    def addCustomer(self, first_name: str, last_name: str):
+        new_customer = Customer(first_name, last_name)
+        self.customers.append(new_customer)
+        self.numberOfCustomers += 1
+        return new_customer
+
+    def getNumOfCustomers(self) -> int:
+        return self.numberOfCustomers
+
+    def getCustomer(self, index: int):
+        if 0 <= index < self.numberOfCustomers:
+            return self.customers[index]
+        else:
+            raise IndexError("Customer index invalid.")
+# Example usage
+
+my_bank = Bank("First National")
+alice = my_bank.addCustomer("Alice", "Brown")
+
+alice_acct = Account(150)
+alice.setAccount(alice_acct)
+
+
+alice.getAccount().deposit(50)  # 150 + 50 = 200
+alice.getAccount().withdraw(25) # 200 - 25 = 175
+
+final_balance = my_bank.getCustomer(0).getAccount().getBalance()
+print(f"{alice.firstname} {alice.lastname} final balance: ${final_balance}")
+print(f"Total customers: {my_bank.getNumOfCustomers()}")
